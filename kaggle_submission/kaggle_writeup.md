@@ -1,0 +1,38 @@
+# EcoReceipt Agent: Your Sustainable Shopping Concierge
+**Subtitle:** Automating Carbon Footprint Tracking & Sustainable Recommendations from Grocery Receipts
+
+**Track:** Agents for Good
+
+## 1. Problem Definition
+Consumers are increasingly conscious of their environmental impact but often lack the immediate, accessible data needed to make sustainable choices. While calculating the carbon footprint of an entire lifestyle is complex, everyday grocery shopping is an area where small, informed decisions can yield massive cumulative benefits. However, manually tracking the footprint of individual grocery items is tedious and impractical. 
+
+The goal of the **EcoReceipt Agent** is to bridge this gap. By allowing users to simply snap a photo of their grocery receipt, the agent automates the extraction, categorization, and carbon footprint estimation of their purchases, providing immediate, personalized feedback.
+
+## 2. Solution Design
+We designed the EcoReceipt Agent to be frictionless. The core agent architecture relies on a multimodal approach:
+- **Vision Parsing:** The agent utilizes Google's Gemini Vision capabilities to read and parse unstructured receipt images, extracting item names accurately regardless of the store's receipt formatting.
+- **Agentic Reasoning:** Once items are extracted, the agent uses its training data in environmental science to estimate the CO2e (carbon dioxide equivalent) for each item based on average emissions data (e.g., recognizing that beef has a higher footprint than locally sourced vegetables).
+- **Structured Output Generation:** Using the new `@google/genai` SDK, the agent is constrained to output structured JSON data conforming to a strict schema. This ensures the frontend can reliably render the item breakdown, carbon estimates, and sustainable alternatives without hallucination-induced formatting errors.
+- **Personalized "Vibe Check":** Beyond raw numbers, the agent provides a synthesized, encouraging "Vibe Check"—a personalized summary of the user's shopping habits that highlights exactly where they can improve their sustainability.
+
+## 3. Implementation Details
+The project was implemented as a modern web application:
+- **Frontend:** Built with Next.js (App Router) and React. The UI features a premium, glassmorphism design with dynamic gradient backgrounds to provide an engaging, modern "vibe."
+- **Backend & Agent Logic:** The Next.js API route handles the image upload and interfaces directly with the Gemini 2.5 API using `@google/genai`. We use `responseSchema` to enforce a deterministic JSON return structure containing the total footprint, item array, and the personalized vibe check message.
+
+## 4. Effective Use of Agent Technologies
+This project directly applies concepts from the **5-Day AI Agents: Intensive Vibe Coding Course**:
+- **Multimodal Inputs:** Transitioning from pure text prompts to image-based reasoning.
+- **Structured Outputs:** Forcing the LLM to act as a reliable data engine rather than just a chatbot, a crucial concept in building robust agentic systems.
+- **Specialized Personas:** The agent is given a strict system prompt instructing it to act as an environmental scientist, ensuring its recommendations for "sustainable alternatives" are practical and scientifically sound.
+
+## 5. Conclusion & Future Value
+The EcoReceipt Agent demonstrates how AI can reduce the friction of sustainable living. By transforming an everyday artifact—a receipt—into an actionable environmental dashboard, it empowers users to make better choices without requiring them to become data entry clerks. In the future, this agent could be expanded to integrate directly with digital wallet receipts or provide gamified leaderboards for reducing carbon footprints over time.
+
+---
+
+### Submission Assets Checklist
+- [x] **Kaggle Writeup:** (This document)
+- [ ] **Media Gallery:** (Attach the cover image generated in this conversation)
+- [ ] **Video:** (Record a <5 min Loom or YouTube video demonstrating the UI and agent response)
+- [ ] **Project Link:** (Deploy the Next.js app to Vercel and paste the link here)
