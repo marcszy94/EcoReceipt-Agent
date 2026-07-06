@@ -1,8 +1,26 @@
 import os
 from google.adk.agents import Agent
 
-# This is a standalone ADK implementation of the EcoReceipt Agent 
-# Built to demonstrate mastery of the Google Agent Development Kit (ADK 2.0)
+"""
+============================================================================
+ARCHITECTURE & DESIGN NOTES: GOOGLE ADK CLI AGENT
+============================================================================
+This script is a standalone implementation of the EcoReceipt agent using the
+Google Agent Development Kit (ADK 2.0).
+
+Key Course Concepts Demonstrated:
+1. Agent Object Instantiation: Utilizing `google.adk.agents.Agent` to
+   programmatically define the model, persona, and capabilities.
+2. Tool Calling (Function Calling): The agent is equipped with custom Python 
+   functions (`calculate_carbon_footprint`, `get_sustainable_alternatives`)
+   which it can invoke autonomously based on the user's input.
+3. System Prompts/Persona: The instruction string bounds the agent to act as
+   an environmental scientist and restricts it from answering out-of-domain 
+   questions.
+4. CLI Agents: Demonstrates how agents can be invoked outside of web UIs, 
+   ready to be wrapped by `agents-cli`.
+============================================================================
+"""
 
 def calculate_carbon_footprint(items: str) -> dict:
     """

@@ -1,6 +1,23 @@
 import { NextResponse } from 'next/server';
 import { GoogleGenAI, Type, Schema } from '@google/genai';
 
+/**
+ * ============================================================================
+ * ARCHITECTURE & DESIGN NOTES: ECO-RECEIPT AGENT BACKEND
+ * ============================================================================
+ * This Next.js API Route serves as the primary Agentic Execution Engine.
+ * 
+ * Key Course Concepts Demonstrated:
+ * 1. Multimodal Inputs: We process raw unstructured image data (receipts) 
+ *    directly using Gemini 2.5's vision capabilities.
+ * 2. Structured Outputs: We enforce a deterministic `responseSchema`. By binding
+ *    the LLM to a strict JSON structure, we ensure the frontend receives
+ *    reliably parsable data, a critical pattern for robust AI applications.
+ * 3. Security: Implements MIME type validation, 5MB file limits, and API Key
+ *    structure validation to secure the backend against malicious inputs.
+ * ============================================================================
+ */
+
 export async function POST(req) {
   try {
     const formData = await req.formData();

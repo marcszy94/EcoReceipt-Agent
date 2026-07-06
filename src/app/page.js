@@ -1,5 +1,21 @@
 'use client';
 
+/**
+ * ============================================================================
+ * ARCHITECTURE & DESIGN NOTES: ECO-RECEIPT FRONTEND
+ * ============================================================================
+ * This is the primary user interface, built with React and Next.js App Router.
+ * 
+ * Key Design Behaviors:
+ * 1. Asynchronous Agent Polling: The UI handles the latency inherent to LLM 
+ *    generation by providing loading states (the bouncing Leaf icon).
+ * 2. Client-Side Rendering: The form dynamically updates with the structured 
+ *    JSON payload returned by our backend agent.
+ * 3. Glassmorphism Aesthetics: Uses advanced CSS techniques (backdrop-filter)
+ *    to create a modern, "vibe coding" aesthetic that feels premium.
+ * ============================================================================
+ */
+
 import { useState, useRef } from 'react';
 import { UploadCloud, Leaf, RefreshCw, Info, AlertTriangle, FileText, ChevronRight } from 'lucide-react';
 

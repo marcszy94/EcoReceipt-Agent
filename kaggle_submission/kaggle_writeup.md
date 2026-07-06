@@ -15,10 +15,25 @@ We designed the EcoReceipt Agent to be frictionless. The core agent architecture
 - **Structured Output Generation:** Using the new `@google/genai` SDK, the agent is constrained to output structured JSON data conforming to a strict schema. This ensures the frontend can reliably render the item breakdown, carbon estimates, and sustainable alternatives without hallucination-induced formatting errors.
 - **Personalized "Vibe Check":** Beyond raw numbers, the agent provides a synthesized, encouraging "Vibe Check"—a personalized summary of the user's shopping habits that highlights exactly where they can improve their sustainability.
 
-## 3. Implementation Details
+## 3. Implementation Details & Architecture
 The project was implemented as a modern web application:
 - **Frontend:** Built with Next.js (App Router) and React. The UI features a premium, glassmorphism design with dynamic gradient backgrounds to provide an engaging, modern "vibe."
 - **Backend & Agent Logic:** The Next.js API route handles the image upload and interfaces directly with the Gemini 2.5 API using `@google/genai`. We use `responseSchema` to enforce a deterministic JSON return structure containing the total footprint, item array, and the personalized vibe check message.
+
+```mermaid
+graph TD
+    A[User Uploads Receipt] --> B[Next.js Client]
+    B -->|FormData| C[Next.js API Route /api/analyze]
+    C -->|Security Validation| D{Valid Image & Size?}
+    D -- Yes --> F[Google Gemini 2.5 Vision]
+    F -->|Multimodal Processing| G[Extract Items]
+    G -->|Internal Knowledge Base| H[Estimate CO2e per item]
+    H -->|responseSchema| I[Format to Structured JSON]
+    I -->|JSON Response| B
+```
+
+### The Project Journey & The Build
+The journey of building this project started with the realization that users need zero-friction tools for sustainability. Initially, we faced challenges with the LLM hallucinating JSON structures when parsing dense receipts. To overcome this, we heavily leveraged the `responseSchema` feature taught in the course, forcing the agent to act as a deterministic data engine rather than a chatbot. Furthermore, the entire architecture and implementation were heavily accelerated using **Antigravity**, Google's agentic IDE, demonstrating the true "vibe coding" workflow taught in the course.
 
 ## 4. Demonstrating Course Concepts
 This project was explicitly designed to apply the core concepts from the **5-Day AI Agents: Intensive Vibe Coding Course**:
