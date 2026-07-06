@@ -10,8 +10,26 @@ export async function POST(req) {
       return NextResponse.json({ error: 'No receipt file provided' }, { status: 400 });
     }
 
+    // SECURITY FEATURE: Input Validation (MIME type checking)
+    const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+    if (!allowedTypes.includes(file.type)) {
+      return NextResponse.json({ error: 'Invalid file type. Only JPEG, PNG, and WEBP are allowed.' }, { status: 400 });
+    }
+
+    // SECURITY FEATURE: Input Validation (File size limiting to 5MB)
+    const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
+    if (file.size > MAX_FILE_SIZE) {
+      return NextResponse.json({ error: 'File size exceeds the 5MB limit.' }, { status: 413 });
+    }
+
+    // SECURITY FEATURE: API Key structure validation
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey || (!apiKey.startsWith('AIza') && !apiKey.startsWith('AQ.'))) {
+      return NextResponse.json({ error: 'Server configuration error: Invalid API key format.' }, { status: 500 });
+    }
+
     // Initialize the new Google Gen AI SDK
-    const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+    const ai = new GoogleGenAI({ apiKey: apiKey });
     
     // Convert file to base64
     const buffer = await file.arrayBuffer();

@@ -20,11 +20,12 @@ The project was implemented as a modern web application:
 - **Frontend:** Built with Next.js (App Router) and React. The UI features a premium, glassmorphism design with dynamic gradient backgrounds to provide an engaging, modern "vibe."
 - **Backend & Agent Logic:** The Next.js API route handles the image upload and interfaces directly with the Gemini 2.5 API using `@google/genai`. We use `responseSchema` to enforce a deterministic JSON return structure containing the total footprint, item array, and the personalized vibe check message.
 
-## 4. Effective Use of Agent Technologies
-This project directly applies concepts from the **5-Day AI Agents: Intensive Vibe Coding Course**:
-- **Multimodal Inputs:** Transitioning from pure text prompts to image-based reasoning.
-- **Structured Outputs:** Forcing the LLM to act as a reliable data engine rather than just a chatbot, a crucial concept in building robust agentic systems.
-- **Specialized Personas:** The agent is given a strict system prompt instructing it to act as an environmental scientist, ensuring its recommendations for "sustainable alternatives" are practical and scientifically sound.
+## 4. Demonstrating Course Concepts
+This project was explicitly designed to apply the core concepts from the **5-Day AI Agents: Intensive Vibe Coding Course**:
+
+1. **Security Features (Code):** The main Next.js backend (`src/app/api/analyze/route.js`) implements robust security features, including explicit MIME type validation to prevent malicious uploads, strict 5MB file size limiting to prevent denial-of-service, and backend-level API key structure validation before requests are sent to Google.
+2. **Agent / Multi-agent system (ADK) (Code):** Alongside the web app, I have included a pure Python implementation of the agent in the `/cli_agent/eco_agent.py` directory. This script uses `google.adk.agents.Agent` and custom Python tool calling (`calculate_carbon_footprint`) to demonstrate mastery of the Google ADK 2.0 framework and the Agents CLI.
+3. **Deployability & Antigravity (Video):** The project is structured as a modern Next.js application, making it highly deployable via Vercel or Cloud Run. Furthermore, the entire architecture and implementation were heavily accelerated using **Antigravity**, Google's agentic IDE, demonstrating the true "vibe coding" workflow taught in the course. (See attached video demonstration for the deployment and workflow in action).
 
 ## 5. Conclusion & Future Value
 The EcoReceipt Agent demonstrates how AI can reduce the friction of sustainable living. By transforming an everyday artifact—a receipt—into an actionable environmental dashboard, it empowers users to make better choices without requiring them to become data entry clerks. In the future, this agent could be expanded to integrate directly with digital wallet receipts or provide gamified leaderboards for reducing carbon footprints over time.
